@@ -1,0 +1,25 @@
+{% extends "notes/base.html" %}
+
+{% block title %}My Notes | NoteSpace{% endblock %}
+
+{% block content %}
+    <h1>My Notes</h1>
+
+    <div class="note-grid">
+        {% for note in notes %}
+            <article class="note-card {{ note.colour }}">
+                <h2>
+                    <a href="{% url 'notes:note_detail' note.pk %}">
+                        {{ note.title }}
+                    </a>
+                </h2>
+
+                <p>{{ note.content|truncatewords:30 }}</p>
+
+                <small>{{ note.created_at|date:"d M Y" }}</small>
+            </article>
+        {% empty %}
+            <p>No notes yet. Create your first note!</p>
+        {% endfor %}
+    </div>
+{% endblock %}

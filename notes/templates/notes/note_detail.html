@@ -1,0 +1,29 @@
+{% extends "notes/base.html" %}
+
+{% block title %}{{ note.title }} | NoteSpace{% endblock %}
+
+{% block content %}
+    <article class="note-detail {{ note.colour }}">
+        <h1>{{ note.title }}</h1>
+
+        <p>{{ note.content|linebreaksbr }}</p>
+
+        <p>
+            <small>
+                Created: {{ note.created_at|date:"d M Y, H:i" }}
+            </small>
+        </p>
+
+        <p>
+            <small>
+                Updated: {{ note.updated_at|date:"d M Y, H:i" }}
+            </small>
+        </p>
+
+        <div class="actions">
+            <a href="{% url 'notes:note_update' note.pk %}">Edit</a>
+            <a href="{% url 'notes:note_delete' note.pk %}">Delete</a>
+            <a href="{% url 'notes:note_list' %}">Back</a>
+        </div>
+    </article>
+{% endblock %}
